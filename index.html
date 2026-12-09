@@ -82,48 +82,52 @@
     .sn-eyebrow { color: #C6A15B; }
     ::selection { background: #D9BC7A; color: #241A06; }
 
-    /* ANUSHREE LOADER — Cup2Eat Demo-7 loading pattern: full-screen brand
-       screen, wordmark letters stagger in, tagline rises under it, exit is
-       a slide-up. Skin: ivory silk + antique gold, from the house emblem.
-       Progress is REAL — driven by preloading the catalogue images in the
-       loader script at the end of body, so no photo pops in late. */
+    /* ANUSHREE LOADER v3 — the house loader standard (user-approved
+       2026-12-09 on Eagle v3): the Cup2Eat Demo-7 intro recipe, VERIFIED
+       from the actual v12.1 bundle — PURE TYPOGRAPHY. The intro holds
+       only the wordmark letters + tagline on a FLAT solid stage; no
+       photo, no emblem badge, no ring, no sweep (the old monogram-seal
+       loader is removed). Verified timeline: letters from {opacity 0,
+       y 90, scale .6, rotate 8}, .75s, back.out(1.7), stagger .055,
+       delay .08; tagline from {opacity 0, y 16}, .6s, power3.out, at
+       .65s; exit slides the stage up (.7s, power4.inOut). House
+       addition: progress is REAL (image preload completions, script at
+       end of body) shown quietly — small % + hairline at the bottom
+       edge only. Anushree skin: flat ivory-silk stage, deep-bronze ink,
+       antique-gold tagline. CSS easings approximate the GSAP curves:
+       back.out(1.7) ≈ cubic-bezier(.34,1.45,.64,1); power3.out ≈
+       cubic-bezier(.215,.61,.355,1); power4.inOut ≈
+       cubic-bezier(.76,0,.24,1). */
     #adLoader {
       position: fixed; inset: 0; z-index: 999; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-      background: radial-gradient(120% 90% at 50% 0%, #FDFBF5 0%, #F6EEDC 55%, #EDDFC2 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px 24px 56px;
+      background: #F6EEDC;
       transition: transform .7s cubic-bezier(.76, 0, .24, 1);
     }
     #adLoader.ad-done { transform: translateY(-100%); }
-    .ad-badge-wrap {
-      position: relative; width: 112px; height: 112px; border-radius: 50%; overflow: hidden;
-      border: 2px solid rgba(176, 141, 62, .85); box-shadow: 0 14px 34px rgba(90, 66, 18, .28);
-      animation: adBadgeIn .8s cubic-bezier(.2, .9, .3, 1.2) both;
-    }
-    .ad-badge { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ad-badge-wrap::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.8) 48%, transparent 62%);
-      transform: translateX(-130%); animation: adSweep 2.2s ease-in-out infinite;
-    }
-    @keyframes adSweep { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(130%); } }
-    @keyframes adBadgeIn { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
     .ad-word {
-      display: flex; font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif; font-weight: 700;
-      font-size: clamp(30px, 9vw, 44px); letter-spacing: .14em; color: #4A3510; line-height: 1;
+      transform: translateX(.15em);
+      display: flex; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600;
+      font-size: clamp(32px, 9.5vw, 52px); letter-spacing: .3em; color: #4A3510; line-height: 1;
     }
-    .ad-word span { display: inline-block; opacity: 0; animation: adLetter .7s cubic-bezier(.2, .9, .3, 1.35) forwards; }
-    @keyframes adLetter { from { opacity: 0; transform: translateY(46px) scale(.6) rotate(6deg); } to { opacity: 1; transform: none; } }
+    .ad-word span { display: inline-block; opacity: 0; animation: adLetter .75s cubic-bezier(.34, 1.45, .64, 1) forwards; }
+    @keyframes adLetter { from { opacity: 0; transform: translateY(90px) scale(.6) rotate(8deg); } to { opacity: 1; transform: none; } }
     .ad-tag {
+      margin-top: 15px; text-align: center;
       font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600;
-      font-size: clamp(19px, 5.4vw, 25px); color: #8A6D2F; transform: rotate(-2deg);
-      opacity: 0; animation: adTag .6s ease-out .75s forwards;
+      font-size: clamp(19px, 5.4vw, 25px); color: #8A6D2F;
+      opacity: 0; animation: adTag .6s cubic-bezier(.215, .61, .355, 1) .65s forwards;
     }
-    @keyframes adTag { from { opacity: 0; transform: rotate(-2deg) translateY(14px); } to { opacity: 1; transform: rotate(-2deg) none; } }
-    .ad-progress { width: min(240px, 62vw); height: 2px; background: rgba(138, 109, 47, .22); border-radius: 2px; overflow: hidden; margin-top: 10px; }
+    @keyframes adTag { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .ad-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(138, 109, 47, .16); }
     #adBar { height: 100%; width: 0%; background: linear-gradient(90deg, #B08D3E, #D9BC7A); transition: width .25s ease; }
-    .ad-pct { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .28em; color: #8A6D2F; }
+    .ad-pct {
+      position: absolute; left: 0; right: 0; bottom: 15px; text-align: center; transform: translateX(.15em);
+      font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .3em; color: rgba(74, 53, 16, .5);
+    }
     @media (prefers-reduced-motion: reduce) {
-      .ad-badge-wrap, .ad-badge-wrap::after, .ad-word span, .ad-tag { animation: none !important; opacity: 1 !important; }
+      .ad-word span, .ad-tag { animation: none !important; opacity: 1 !important; }
       #adLoader { transition: none; }
     }
 
@@ -376,13 +380,15 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between studio-backdrop">
 
-  <!-- ANUSHREE LOADER (Cup2Eat Demo-7 pattern; real image preloading — see script at end of body) -->
+  <!-- ANUSHREE LOADER v3 (house standard, user-approved 2026-12-09:
+       Cup2Eat Demo-7 intro recipe — pure typography on a flat ivory
+       stage, wordmark pop + tagline rise, quiet bottom-edge progress;
+       NO emblem badge. Real image preloading — see script at end of body) -->
   <div id="adLoader" role="button" aria-label="Skip loading" title="Tap to skip">
-    <div class="ad-badge-wrap"><img class="ad-badge" src="assets/logo-badge.jpg" alt="Anushree Diamonds emblem" /></div>
-    <div class="ad-word" aria-hidden="true"><span style="animation-delay:.05s">A</span><span style="animation-delay:.11s">N</span><span style="animation-delay:.17s">U</span><span style="animation-delay:.23s">S</span><span style="animation-delay:.29s">H</span><span style="animation-delay:.35s">R</span><span style="animation-delay:.41s">E</span><span style="animation-delay:.47s">E</span></div>
+    <div class="ad-word" aria-hidden="true"><span style="animation-delay:.08s">A</span><span style="animation-delay:.135s">N</span><span style="animation-delay:.19s">U</span><span style="animation-delay:.245s">S</span><span style="animation-delay:.30s">H</span><span style="animation-delay:.355s">R</span><span style="animation-delay:.41s">E</span><span style="animation-delay:.465s">E</span></div>
     <p class="ad-tag">Grace in Every Sparkle</p>
-    <div class="ad-progress"><div id="adBar"></div></div>
     <p class="ad-pct"><span id="adPct">0%</span></p>
+    <div class="ad-progress"><div id="adBar"></div></div>
   </div>
 
 
